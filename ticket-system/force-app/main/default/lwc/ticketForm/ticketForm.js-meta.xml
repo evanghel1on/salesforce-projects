@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+
+    <!-- Versión de API de Salesforce -->
+    <apiVersion>65.0</apiVersion>
+
+    <!-- Permite usar el componente en páginas Lightning (false cuando se crea el project) -->
+    <isExposed>true</isExposed>
+
+    <targets>
+
+        <!-- Permite usar el componente en páginas de aplicación -->
+        <target>lightning__AppPage</target>
+
+        <!-- Permite usarlo en páginas de inicio -->
+        <target>lightning__HomePage</target>
+
+        <!-- Permite usarlo en páginas de registro -->
+        <target>lightning__RecordPage</target>
+
+    </targets>
+
+</LightningComponentBundle>

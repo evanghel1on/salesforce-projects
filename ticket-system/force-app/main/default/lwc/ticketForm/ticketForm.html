@@ -1,0 +1,88 @@
+<template>
+    <!-- Tarjeta principal
+        lightning-card crea una tarjeta visual estándar de Salesforce.
+        Se usa para agrupar contenido en un bloque UI.
+        title="Create Support Ticket" es el título de la tarjeta.
+    -->
+    <!-- <lightning-card title="Create Support Ticket"> -->
+    <lightning-card title="Support Ticket System">
+
+        <!-- 
+            Contenedor con padding estándar de Salesforce (spacing).
+            slds-p-around-medium es una clase del Salesforce Lightning Design System.
+        -->
+        <div class="slds-p-around-medium">
+
+            <!-- Campo título
+                Campo de entrada de texto para el título del ticket.
+                label → etiqueta visible
+                value → valor actual del campo (vinculado a JS)
+                onchange → evento que se dispara cuando cambia el valor
+            -->
+            <lightning-input
+                label="Title"
+                value={title}
+                onchange={handleTitleChange}>
+            </lightning-input>
+
+            <!-- Campo descripción
+                Área de texto para descripción del problema.
+                Permite escribir múltiples líneas.
+                onchange captura cambios del usuario.
+            -->
+            <!--<lightning-textarea
+                label="Description"
+                value={description}
+                onchange={handleDescriptionChange}>
+            </lightning-textarea>-->
+
+            <!-- Dropdown prioridad
+                Combobox es un dropdown.
+                options → lista de opciones definida en el JS
+                onchange → evento que actualiza el valor seleccionado
+            -->
+            <lightning-combobox
+                label="Priority"
+                value={priority}
+                options={priorityOptions}
+                onchange={handlePriorityChange}>
+            </lightning-combobox>
+
+            <!-- Email
+                Campo para correo del cliente.
+                type="email" activa validación automática del formato email.
+            -->
+            <lightning-input
+                type="email"
+                label="Customer Email"
+                value={customerEmail}
+                onchange={handleEmailChange}>
+            </lightning-input>
+
+            <!-- Botón crear
+                Botón que ejecuta la acción de crear el ticket.
+                variant="brand" le da el estilo principal azul de Salesforce.
+                onclick llama al método JS createTicket().
+            -->
+            <lightning-button
+                label="Create Ticket"
+                variant="brand"
+                onclick={createTicket}>
+            </lightning-button>
+
+        </div>
+
+    </lightning-card>
+
+    <!-- Tabla de tickets -->
+    <lightning-card title="Tickets">
+
+        <!-- Datatable estándar de Salesforce -->
+        <lightning-datatable
+            key-field="Id"
+            data={tickets}
+            columns={columns}>
+        </lightning-datatable>
+
+    </lightning-card>
+</template>
